@@ -1,0 +1,38 @@
+{"title": "Process State Diagram", "subject": "Operating Systems", "pages": [
+ {"type": "diagram", "title": "Process State Diagram", "caption": "Fig. 1: Five-state process model", "max_minutes": 8,
+  "must_have": ["New", "Ready", "Running", "Waiting", "Terminated", "Admitted", "Scheduler dispatch", "Interrupt", "I/O or event wait", "I/O or event completion", "Exit"],
+  "elements": [
+   {"type": "ellipse", "id": "new", "text": "New", "x": 0, "y": 40, "w": 190, "h": 110, "step": 1},
+   {"type": "ellipse", "id": "term", "text": "Terminated", "x": 790, "y": 40, "w": 210, "h": 110, "step": 1},
+   {"type": "ellipse", "id": "ready", "text": "Ready", "x": 150, "y": 360, "w": 210, "h": 130, "step": 1},
+   {"type": "ellipse", "id": "run", "text": "Running", "x": 640, "y": 360, "w": 210, "h": 130, "step": 1},
+   {"type": "ellipse", "id": "wait", "text": "Waiting\n(Blocked)", "x": 385, "y": 740, "w": 230, "h": 140, "step": 1},
+   {"type": "arrow", "from": "new", "to": "ready.top:0.35", "label": "Admitted", "step": 2},
+   {"type": "arrow", "from": "run.top:0.65", "to": "term", "label": "Exit", "step": 2},
+   {"type": "arrow", "from": "ready.right:0.25", "to": "run.left:0.25", "route": "curve", "bend": 0.2, "label": "Scheduler dispatch", "step": 3},
+   {"type": "arrow", "from": "run.left:0.75", "to": "ready.right:0.75", "route": "curve", "bend": 0.2, "label": "Interrupt (time slice over)", "label_width": 190, "step": 3},
+   {"type": "arrow", "from": "run.bottom:0.6", "to": "wait.right:0.3", "label": "I/O or event wait", "step": 4},
+   {"type": "arrow", "from": "wait.left:0.3", "to": "ready.bottom:0.4", "label": "I/O or event completion", "step": 4}]},
+ {"type": "notes", "title": "What to Write With It", "sections": [
+  {"heading": "Draw it in this order", "stages": ["Five ovals: New and Terminated on top, Ready and Running in the middle, Waiting below", "The Admitted and Exit arrows", "The two arrows between Ready and Running", "The two I/O arrows through Waiting"]},
+  {"heading": "What each state means", "terms": [
+   ["New", "the process is being created."],
+   ["Ready", "it is loaded in main memory and waits only for the CPU."],
+   ["Running", "the CPU is executing its instructions. One CPU core runs one process at a time."],
+   ["Waiting (Blocked)", "it cannot continue until some I/O or event is over, even if the CPU is free."],
+   ["Terminated", "it has finished, or the OS has stopped it."]]},
+  {"heading": "What each arrow means", "terms": [
+   ["Admitted", "the OS accepts the new process and loads it into main memory."],
+   ["Scheduler dispatch", "the scheduler picks a ready process and the dispatcher gives it the CPU."],
+   ["Interrupt", "the OS takes the CPU back, because the time slice is over or a higher-priority process has come."],
+   ["I/O or event wait", "the process asks for I/O and gives up the CPU by itself."],
+   ["I/O or event completion", "the I/O is done, so the process joins the ready queue again."],
+   ["Exit", "the last instruction has run, or the process was killed."]]},
+  {"heading": "Common mistakes", "bullets": [
+   "Drawing an arrow from Waiting straight to Running. After I/O a process always goes back to Ready first.",
+   "Mixing up Ready and Waiting. Ready lacks only the CPU; Waiting could not use the CPU if it got it.",
+   "Leaving the arrows without names. The transitions are part of the answer."]},
+  {"heading": "If your book looks different", "text": "Some books write Blocked for Waiting, Exit for Terminated and Preempt for Interrupt. Use your own book's words. The seven-state model adds Suspend Ready and Suspend Blocked, for processes swapped out to disk; draw those only if the question asks for them."},
+  {"heading": "Sources", "sources": [
+   {"title": "GeeksforGeeks: States of a Process in Operating Systems", "url": "https://www.geeksforgeeks.org/states-of-a-process-in-operating-systems/"},
+   {"title": "Tutorialspoint: What are process states?", "url": "https://www.tutorialspoint.com/article/what-are-process-states"}]}]}]}

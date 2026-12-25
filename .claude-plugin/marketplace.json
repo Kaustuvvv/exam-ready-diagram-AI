@@ -1,0 +1,12 @@
+{
+  "name": "exam-diagram",
+  "description": "Hand-drawn study diagrams for exams",
+  "owner": { "name": "Kaustuvvv" },
+  "plugins": [
+    {
+      "name": "exam-diagram",
+      "source": "./",
+      "description": "Hand-drawn, fully labelled study diagrams as a PDF, for any subject"
+    }
+  ]
+}

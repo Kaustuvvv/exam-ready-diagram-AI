@@ -1,0 +1,8 @@
+{
+  "name": "exam-diagram",
+  "description": "Hand-drawn, fully labelled study diagrams as a PDF, researched from textbooks and study sites, that students can learn and redraw in exams.",
+  "version": "1.0.0",
+  "author": { "name": "Kaustuvvv" },
+  "license": "MIT",
+  "keywords": ["study", "exam", "diagram", "flowchart", "education", "pdf"]
+}
